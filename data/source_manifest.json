@@ -1,0 +1,1103 @@
+{
+  "created_at": "2026-12-11",
+  "model": {
+    "repo": "prithivMLmods/Trash-Net",
+    "commit": "6ee65c533db3702e5cbf196634bf04ed13ef583e",
+    "architecture": "SiglipForImageClassification",
+    "base_model_declared": "google/siglip2-base-patch16-224",
+    "files": {
+      "config.json": {
+        "url": "https://huggingface.co/prithivMLmods/Trash-Net/resolve/6ee65c533db3702e5cbf196634bf04ed13ef583e/config.json",
+        "sha256": "341bb75a50a7dbd13034e189a02ad7cf54e8a6af28357d66c138a397e0d28c6e"
+      },
+      "preprocessor_config.json": {
+        "url": "https://huggingface.co/prithivMLmods/Trash-Net/resolve/6ee65c533db3702e5cbf196634bf04ed13ef583e/preprocessor_config.json",
+        "sha256": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc"
+      },
+      "model.safetensors": {
+        "url": "https://huggingface.co/prithivMLmods/Trash-Net/resolve/6ee65c533db3702e5cbf196634bf04ed13ef583e/model.safetensors",
+        "sha256": "a67e2f6a82914be03cfb85218bc4e7683c8e81fe3fc4a5f9bed3abc8e93757c8"
+      }
+    },
+    "labels": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic",
+      "trash"
+    ],
+    "input": {
+      "processor": "AutoImageProcessor.from_pretrained(local_model_dir, use_fast=False, local_files_only=True, trust_remote_code=False)",
+      "preprocessor_config_file": "preprocessor_config.json",
+      "layout": "NCHW",
+      "shape": [
+        "batch",
+        3,
+        224,
+        224
+      ],
+      "dtype": "float32",
+      "color": "RGB with EXIF orientation applied",
+      "resize": [
+        224,
+        224
+      ],
+      "resample": "bilinear",
+      "scale": 0.00392156862745098,
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "output": "6 logits; apply softmax once, in the order of config.json id2label",
+    "model_card_url": "https://huggingface.co/prithivMLmods/Trash-Net/blob/6ee65c533db3702e5cbf196634bf04ed13ef583e/README.md",
+    "license_declared": "Apache-2.0",
+    "training_data": "garythung/trashnet, explicitly declared in the pinned model card; training split manifest is not provided",
+    "training_overlap": {
+      "trashnet": "Same source dataset as model training; demonstration only, not an independent held-out test. Exact image-level overlap is unknown.",
+      "realwaste": "Separate named dataset; overlap with all original pretraining/fine-tuning data is unverified. Small exploratory cross-dataset check, not a certified independent test."
+    },
+    "runtime": "PyTorch CPU, eval(), torch.inference_mode(), 2 threads, batch_size=4; safetensors only; no remote code"
+  },
+  "selection": {
+    "seed": 42,
+    "algorithm": "random.Random(42); iterate common_labels in listed order; rng.sample(sorted_paths,10) per class",
+    "samples_per_class": 10,
+    "common_labels": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic",
+      "trash"
+    ],
+    "purpose": "reproducible demonstration/evaluation of transferred model, not independent test performance",
+    "description_ru": "Фиксированная подвыборка: 10 изображений каждого из 6 общих классов на источник. Состав задан до инференса. per_class < 10 выбирает первые N элементов каждого класса без новой случайной выборки."
+  },
+  "realwaste": {
+    "repo": "sam-single/realwaste",
+    "commit": "156e8e9154eeb163df30fcfd767f55b19633bb06",
+    "official_repository": "https://github.com/sam-single/realwaste",
+    "uci": "https://archive.ics.uci.edu/dataset/908/realwaste",
+    "paper": "https://doi.org/10.3390/info14120633",
+    "dataset_doi": "https://doi.org/10.24432/C5SS4G",
+    "license_repository": "CC BY-NC-SA4.0",
+    "license_uci": "CC BY4.0",
+    "license_note": "Use conditions from actual GitHub source, CC BY-NC-SA4.0; preserve attribution. UCI metadata differs. Academic noncommercial use consistent with stricter repository conditions.",
+    "attribution": "Sam Single, Saeid Iranmanesh, Raad Raad (2023), RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning",
+    "total_images": 4752,
+    "counts_selected_classes": {
+      "Cardboard": 461,
+      "Glass": 420,
+      "Metal": 790,
+      "Paper": 500,
+      "Plastic": 921,
+      "Miscellaneous Trash": 495
+    },
+    "mapping": {
+      "Cardboard": "cardboard",
+      "Glass": "glass",
+      "Metal": "metal",
+      "Paper": "paper",
+      "Plastic": "plastic",
+      "Miscellaneous Trash": "trash"
+    },
+    "excluded_source_classes": [
+      "Food Organics",
+      "Textile Trash",
+      "Vegetation"
+    ],
+    "samples": [
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_394.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_394.jpg",
+        "git_blob_sha1": "11b174788e79372adc7defc05ce6665c5d91d372",
+        "size_bytes": 115727
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_150.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_150.jpg",
+        "git_blob_sha1": "3090b9a55d48af64d3ae3fd483e90adabeb4f373",
+        "size_bytes": 199203
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_11.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_11.jpg",
+        "git_blob_sha1": "79c4c341507da0e2dd870dfc3c3fcc54ffe82105",
+        "size_bytes": 93420
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_440.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_440.jpg",
+        "git_blob_sha1": "fe2104a11545098a72571febbd1c9a3c929cedab",
+        "size_bytes": 118588
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_225.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_225.jpg",
+        "git_blob_sha1": "a6e41cf755715c425967cb7aa21a1afd036bbd1b",
+        "size_bytes": 102563
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_211.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_211.jpg",
+        "git_blob_sha1": "e0a1fc2aa6c31d9ad57533053f83edbb0cfbd4e5",
+        "size_bytes": 120064
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_201.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_201.jpg",
+        "git_blob_sha1": "7cb5c6e4ae9dd3916fe7fe1fd25e4a01263267d3",
+        "size_bytes": 124336
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_163.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_163.jpg",
+        "git_blob_sha1": "70f54d37592a97f4abf3a94581638d6041c23945",
+        "size_bytes": 164960
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_439.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_439.jpg",
+        "git_blob_sha1": "7316d0b895e1ee8e05e6008b4cecac2ef5e52c39",
+        "size_bytes": 88799
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "cardboard",
+        "source_label": "Cardboard",
+        "path": "RealWaste/Cardboard/Cardboard_146.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_146.jpg",
+        "git_blob_sha1": "bbc6bca0b4145d77f627550ce855c44b85f619a1",
+        "size_bytes": 94280
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_410.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_410.jpg",
+        "git_blob_sha1": "0fd8104eb889b92ad595ecfb685b2ccd3897aed3",
+        "size_bytes": 145925
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_62.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_62.jpg",
+        "git_blob_sha1": "ab38473ef6a67962d05c38ca23becf45ea7aa76d",
+        "size_bytes": 101817
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_350.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_350.jpg",
+        "git_blob_sha1": "c5b066a772072eb718788af580d091e1067e0b55",
+        "size_bytes": 95860
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_139.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_139.jpg",
+        "git_blob_sha1": "cb9c3b046fbb4d6ac3ef074503600aea395d2a2d",
+        "size_bytes": 72026
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_371.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_371.jpg",
+        "git_blob_sha1": "878dd8615fa8047a48212c05080f9a77a479b0b4",
+        "size_bytes": 207253
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_294.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_294.jpg",
+        "git_blob_sha1": "bff1b2b3e6768c456c2a31857cb8ff94e96a196e",
+        "size_bytes": 99023
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_113.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_113.jpg",
+        "git_blob_sha1": "41f84b4ff95b399f78aa2f17e219681907930945",
+        "size_bytes": 183567
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_112.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_112.jpg",
+        "git_blob_sha1": "558009098a2892e96cea358a7faae6663686e217",
+        "size_bytes": 194304
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_141.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_141.jpg",
+        "git_blob_sha1": "99ca3f4258e0de5e567ff3e09e37662e3c28d70f",
+        "size_bytes": 78142
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "glass",
+        "source_label": "Glass",
+        "path": "RealWaste/Glass/Glass_2.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_2.jpg",
+        "git_blob_sha1": "a901fdd79bd2e49d395ba3182c961b39bba68213",
+        "size_bytes": 164684
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_313.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_313.jpg",
+        "git_blob_sha1": "8a33e38011185979f42b38c261a4bf1b2e9ee0c5",
+        "size_bytes": 144792
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_565.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_565.jpg",
+        "git_blob_sha1": "f8c46aceba4845940691b252b263c27db5d38c9b",
+        "size_bytes": 130043
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_654.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_654.jpg",
+        "git_blob_sha1": "2761a678387f7c36febfc323be718c9772d482d9",
+        "size_bytes": 61848
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_123.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_123.jpg",
+        "git_blob_sha1": "17d23d68447b2a5da5274b5a835c184857aa9a05",
+        "size_bytes": 110207
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_616.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_616.jpg",
+        "git_blob_sha1": "539b4137476ce4ff3fd5c90810a8f288ebd15728",
+        "size_bytes": 158545
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_282.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_282.jpg",
+        "git_blob_sha1": "5d651ddac7e8e337318527c1f23f64ab57fa4b6d",
+        "size_bytes": 168223
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_76.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_76.jpg",
+        "git_blob_sha1": "7f30f4b54b27ae16635a071237d31431b4cb8d66",
+        "size_bytes": 179752
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_699.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_699.jpg",
+        "git_blob_sha1": "dac0491c998fcac3b1c5d67916e7427b2b1f9790",
+        "size_bytes": 76602
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_746.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_746.jpg",
+        "git_blob_sha1": "d448d1a926dab21ed8b83d28d01cb3626581f509",
+        "size_bytes": 129150
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "metal",
+        "source_label": "Metal",
+        "path": "RealWaste/Metal/Metal_601.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_601.jpg",
+        "git_blob_sha1": "e2ba68e8fd8f6f5ff45fa9c636aa5629dee9d178",
+        "size_bytes": 93520
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_292.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_292.jpg",
+        "git_blob_sha1": "7c186878962690c799b1b8025175a1cef5034d1e",
+        "size_bytes": 116376
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_20.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_20.jpg",
+        "git_blob_sha1": "b83d5a6dec7471a95bf23b71d4a628900b6cb7a7",
+        "size_bytes": 140409
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_305.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_305.jpg",
+        "git_blob_sha1": "9516e7d391fca6067c24e175531d0b5fbbc7e0fd",
+        "size_bytes": 137508
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_370.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_370.jpg",
+        "git_blob_sha1": "9d5495c80c5b3f573ee3f352f04106565429c3a2",
+        "size_bytes": 145152
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_227.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_227.jpg",
+        "git_blob_sha1": "f6eaed5135a52f7c850ba73f5d356b44380b92ea",
+        "size_bytes": 99179
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_472.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_472.jpg",
+        "git_blob_sha1": "99a46592226367ab1827ecbcf0c5fa31b101db26",
+        "size_bytes": 162903
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_50.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_50.jpg",
+        "git_blob_sha1": "48c984d95447d6fd6090a658b963d3f4c156c006",
+        "size_bytes": 135870
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_101.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_101.jpg",
+        "git_blob_sha1": "8514687551fce8f2d3c3a8ff2f34094ec089bea6",
+        "size_bytes": 123758
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_449.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_449.jpg",
+        "git_blob_sha1": "73593a5779b4a1f5bf09f82f114a1c0fdeee2ac3",
+        "size_bytes": 103773
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "paper",
+        "source_label": "Paper",
+        "path": "RealWaste/Paper/Paper_470.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_470.jpg",
+        "git_blob_sha1": "9698e7ff4ea29f8c603c91760598ba1a139e3bfa",
+        "size_bytes": 142228
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_246.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_246.jpg",
+        "git_blob_sha1": "c2ef9e99d03d744697e63aea5154f1c5327ab8bf",
+        "size_bytes": 148162
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_742.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_742.jpg",
+        "git_blob_sha1": "aaea8c9023a038b977a42ad07caa8fc2c3b2eb51",
+        "size_bytes": 169031
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_489.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_489.jpg",
+        "git_blob_sha1": "a152125385145a21906bae4ec86f8235f33c4df8",
+        "size_bytes": 120016
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_412.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_412.jpg",
+        "git_blob_sha1": "6fa785f94e666608fa9439ce913a099518244317",
+        "size_bytes": 167453
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_355.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_355.jpg",
+        "git_blob_sha1": "690ad775f2f6511845ef7418d52f619489132942",
+        "size_bytes": 153516
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_242.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_242.jpg",
+        "git_blob_sha1": "87642827c0f0225c8b4680bb584f3feabbc2cf2c",
+        "size_bytes": 110934
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_298.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_298.jpg",
+        "git_blob_sha1": "6e357937925ff8154ab8b6a2d54c195b24a6438c",
+        "size_bytes": 164586
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_802.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_802.jpg",
+        "git_blob_sha1": "ecab35dd6401b93946e971ce329afb054f0cb292",
+        "size_bytes": 119968
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_409.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_409.jpg",
+        "git_blob_sha1": "283bf69b28cdab22c110a91579ccf509df5997ca",
+        "size_bytes": 120001
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "plastic",
+        "source_label": "Plastic",
+        "path": "RealWaste/Plastic/Plastic_193.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_193.jpg",
+        "git_blob_sha1": "66e7d25a3c2e8d8a508e3f53a99c92de4a49e0f3",
+        "size_bytes": 120925
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_141.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_141.jpg",
+        "git_blob_sha1": "2c73e6b40e01d734765cd1dee68c086dbc0bfced",
+        "size_bytes": 129150
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_274.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_274.jpg",
+        "git_blob_sha1": "920b4f5224f7a7173dc25c224ef6c997dd9e25f7",
+        "size_bytes": 154654
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_143.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_143.jpg",
+        "git_blob_sha1": "faa7af867d2ddb471c0fa544527d438b651c7534",
+        "size_bytes": 125496
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_264.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_264.jpg",
+        "git_blob_sha1": "36190499b3d6966f4376cabcd3bb2ffba8df4282",
+        "size_bytes": 149589
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_49.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_49.jpg",
+        "git_blob_sha1": "5b3810a78d65dec9a04739c71d3f8b0c1770d10e",
+        "size_bytes": 175569
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_258.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_258.jpg",
+        "git_blob_sha1": "7b8b39df5135312c49c4a76ea226639bb0aca666",
+        "size_bytes": 157660
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_378.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_378.jpg",
+        "git_blob_sha1": "f9b3d062de49a4ea11b3428778030a19904eacec",
+        "size_bytes": 194818
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_220.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_220.jpg",
+        "git_blob_sha1": "c995b5a1ab62bea78337eeb917879c936fd9cc43",
+        "size_bytes": 132467
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_471.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_471.jpg",
+        "git_blob_sha1": "a1eb253953c9e349ac370805c8fa4c5874922469",
+        "size_bytes": 191166
+      },
+      {
+        "dataset": "RealWaste",
+        "label": "trash",
+        "source_label": "Miscellaneous Trash",
+        "path": "RealWaste/Miscellaneous Trash/Miscellaneous Trash_119.jpg",
+        "url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_119.jpg",
+        "git_blob_sha1": "9f5d864a3bb7f12d8ef5bb10d1969a6a38c03645",
+        "size_bytes": 120842
+      }
+    ]
+  },
+  "trashnet": {
+    "repo": "garythung/trashnet",
+    "commit": "6fa2b878c6c1b4304b91109070ce0edf9279bb31",
+    "official_repository": "https://github.com/garythung/trashnet",
+    "zip_url": "https://raw.githubusercontent.com/garythung/trashnet/6fa2b878c6c1b4304b91109070ce0edf9279bb31/data/dataset-resized.zip",
+    "zip_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
+    "zip_size_bytes": 42834870,
+    "license": "MIT as repository license",
+    "license_url": "https://github.com/garythung/trashnet/blob/6fa2b878c6c1b4304b91109070ce0edf9279bb31/LICENSE",
+    "attribution": "Gary Thung and Mindy Yang, TrashNet; repository copyright(c)2017Gary Thung",
+    "counts": {
+      "cardboard": 403,
+      "glass": 501,
+      "metal": 410,
+      "paper": 594,
+      "plastic": 482,
+      "trash": 137
+    },
+    "total_images": 2527,
+    "samples": [
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard394.jpg",
+        "sha256": "7967131a88d275148711ed1bd7f6940ce41e7af6aa57a50f43e91c8e430be3cc",
+        "size_bytes": 17752
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard150.jpg",
+        "sha256": "6a3464c6a63d939cf7dfbde1b97305cbfb47dfbfb2982676dcb5896a5c137687",
+        "size_bytes": 11101
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard11.jpg",
+        "sha256": "f78d1a1c78d94c7b215b9310f701ea48256c42c105e2455a3c698ef495552523",
+        "size_bytes": 20452
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard78.jpg",
+        "sha256": "922a4eebb8634424a2b96f8d649cb97ef38f98bd08148f973c010edcb8c31de6",
+        "size_bytes": 17360
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard225.jpg",
+        "sha256": "315ebaad65063f231a4d92ec7079a65f4d3ce88b89727c36be32ad807653e36c",
+        "size_bytes": 22185
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard211.jpg",
+        "sha256": "9aa6cf0e9a86de7a3ce785cda8dcedf23539392a690e37d504afd0504596bf95",
+        "size_bytes": 14698
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard201.jpg",
+        "sha256": "b5ead8ef7426dff4f6c3851044cac9cdc96297c4a11d8abc5e48f701213efc88",
+        "size_bytes": 16035
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard163.jpg",
+        "sha256": "458ac3217efd4424d16c41de6cbc367124594a43c8c8d988f733b007c31a4455",
+        "size_bytes": 19719
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard76.jpg",
+        "sha256": "21611cf22abe1189b1ef40c04f9794bae470937977bba35527af7270cd596f2b",
+        "size_bytes": 18714
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "cardboard",
+        "archive_member": "dataset-resized/cardboard/cardboard146.jpg",
+        "sha256": "713e15013b9c91af101f879a8f92b4d24efb4f90820907768211d6d5d920bc3a",
+        "size_bytes": 16229
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass410.jpg",
+        "sha256": "569b966e1bcbfe5a07566b18a1456ff5eff849110327650f0f8f5e68f37fd182",
+        "size_bytes": 13524
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass440.jpg",
+        "sha256": "c37389b16d810a8444e5d1dc70fccae518df71757b1ec83156010660f00271b7",
+        "size_bytes": 13906
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass59.jpg",
+        "sha256": "9be6caa848a980f2eaff70803bebbe73118b0fc967682b839f0785c1e9f7a98c",
+        "size_bytes": 12660
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass350.jpg",
+        "sha256": "1aa33cc9b8206a4b81e95575a94e02020a52f33504772f5518af448e3469dd93",
+        "size_bytes": 7371
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass139.jpg",
+        "sha256": "45a69094577ef5145e52bf1885b5c52f90db42455c6382e663d99b11a0e9b21c",
+        "size_bytes": 15950
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass371.jpg",
+        "sha256": "4b4c2b6c1b12ae00bd8b4075aacaf05c4127f26a70f71a389060155f8adc475f",
+        "size_bytes": 14643
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass294.jpg",
+        "sha256": "9524b4582bf56f1ef08cb70530d04b2b65ce3a29f20169d28fd6bbbdbe96b352",
+        "size_bytes": 11033
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass113.jpg",
+        "sha256": "03dc0b4a954ae8b2a9044eb853ccb35c232b5d0bb7077c3cff09ddc1e813708d",
+        "size_bytes": 9596
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass112.jpg",
+        "sha256": "40744cb88ba72cd24570d624727dd0d6c7ff94a6ecf813fbde0d52174acd7b84",
+        "size_bytes": 12443
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "glass",
+        "archive_member": "dataset-resized/glass/glass141.jpg",
+        "sha256": "0a03e1abddfde7fb459220a2235c9ac71c5a1e425da3e15b25e4b26697f430f2",
+        "size_bytes": 12554
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal2.jpg",
+        "sha256": "da59c3fa97ea7e9ef2e374a7ccc4cc84d350f3a3e4bcefc6e601d0cc4ecae7ed",
+        "size_bytes": 12348
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal206.jpg",
+        "sha256": "c40edd7d2496bf7a271c1c4f6125d24384a84944b4c5f4bb94f316438823bc9f",
+        "size_bytes": 10232
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal331.jpg",
+        "sha256": "346c7ac6c6bf721810b67332d4311769adb5620da52e3b063522c649ba11ccbc",
+        "size_bytes": 10020
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal377.jpg",
+        "sha256": "b1bc4ced340dbca3ee419e140cadc68991ae80a903fa6a326c8fa0d93caf4d3c",
+        "size_bytes": 20818
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal110.jpg",
+        "sha256": "42724b3d2dd58e39269e0222b8fa4474e4b56e5a678e9c57757ac0f943021d88",
+        "size_bytes": 19369
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal358.jpg",
+        "sha256": "95a15b8ac8970606441b478ddf6083e6d891573a05d7e68b0b923d9aa9200722",
+        "size_bytes": 18989
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal190.jpg",
+        "sha256": "4666c6f95e953bcfa6db4f274732a1864ff40b93fb19ddf76ec0f2e8c588ae62",
+        "size_bytes": 19455
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal6.jpg",
+        "sha256": "37091e78c6dcb2b65011ff77534e0c24008c8ec6f6cdec4252e2b94ddcbbc64b",
+        "size_bytes": 6369
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal399.jpg",
+        "sha256": "2e62194aacab189aabc30d0902af1afa699f75341cbc4baaaa12cd38dbfab739",
+        "size_bytes": 15236
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "metal",
+        "archive_member": "dataset-resized/metal/metal53.jpg",
+        "sha256": "d488a0d87996ab3c28b07d248c3b0b0b623d869e8a0b59a1272c8e2271f7f7e3",
+        "size_bytes": 15063
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper67.jpg",
+        "sha256": "7431fee541682c57e6e708de717d8816560fa625b3cb0b1c0ba0b97651082efd",
+        "size_bytes": 8877
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper486.jpg",
+        "sha256": "3e2f85826777e8e31f054c8ef412589a0cf6904671fbd61e0eff6ca45570aeb7",
+        "size_bytes": 9217
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper301.jpg",
+        "sha256": "ce36bd2b62a5b22b9671d929fde69757759d9e4080c039d7f0c255d5471d5135",
+        "size_bytes": 15739
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper512.jpg",
+        "sha256": "8389eea3660c3bfcf6dac97bb4a4c0f39d2d1157a6c3d2769cf6f3bf3dd0e8f9",
+        "size_bytes": 34186
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper355.jpg",
+        "sha256": "16a3d7a5b78f08397ba1ba7e9c611b37412d103a43ab4b6804b0718c69b7b5cb",
+        "size_bytes": 11950
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper104.jpg",
+        "sha256": "68825f8e99c794dafe3e72e0eed1b4c9f29b289672f1216ca23b182be6c0d390",
+        "size_bytes": 28574
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper246.jpg",
+        "sha256": "6bd5a5ce18fa7899712edc9303e7995ff2163c4e9bda9f1570fa398856f70b2d",
+        "size_bytes": 22258
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper489.jpg",
+        "sha256": "11a101697e8208d6e2aefcb95ce575b51cba2c109c054eee5638c52f6e3a66d8",
+        "size_bytes": 16505
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper412.jpg",
+        "sha256": "8303e24006a890886c240fdebafd2367bb155876400f431869ce3ed485978c92",
+        "size_bytes": 16960
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "paper",
+        "archive_member": "dataset-resized/paper/paper242.jpg",
+        "sha256": "39744979d229b80403d359a89c10506d9fbed857b370a5705c4688694d156a0c",
+        "size_bytes": 12036
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic199.jpg",
+        "sha256": "73ffbaac6d2f854aee7874a1b7bed2c11aaf7441464ec54f22ff01e84c07f2c1",
+        "size_bytes": 15606
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic450.jpg",
+        "sha256": "dd4019a8f22ba1f519fe5a75936edb16ed8f9098f0274a67826face7129b59e5",
+        "size_bytes": 13458
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic254.jpg",
+        "sha256": "a42de206a88426c033ab5c2482a5ac7ec3e81ce1695fb8b7e4f08739f1f9f313",
+        "size_bytes": 13131
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic146.jpg",
+        "sha256": "9b7b14d2025b1827110fd60d02a54b605e6b0e18da547c35dc240f9b324fa698",
+        "size_bytes": 9539
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic141.jpg",
+        "sha256": "a4f6e17f8c565e8a319d01d67287cef90f4ff74b2c476f4492f52343e21d8137",
+        "size_bytes": 10283
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic274.jpg",
+        "sha256": "861ba3d17ff24a8bd51210f991d34b019b73cbaeb0fa059655c4ef1da2c7c6d8",
+        "size_bytes": 12081
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic143.jpg",
+        "sha256": "2b4099e51228220b28a0960f3bac42200765f00d88c1bacc1420740b8a645dd3",
+        "size_bytes": 12738
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic264.jpg",
+        "sha256": "1df8d5c5690689c8d0119bbb7f8fd98d94943931e281a0776f84a89eecb4250d",
+        "size_bytes": 10706
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic55.jpg",
+        "sha256": "cd61bf3fc38601b928a272eb2f6890bb53323f6c86f2c2c0d7de648f1d3fc464",
+        "size_bytes": 17433
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "plastic",
+        "archive_member": "dataset-resized/plastic/plastic258.jpg",
+        "sha256": "450d4d2935c87906b62afaea9d3cb7fac59bf764c6872b134761419c32240c75",
+        "size_bytes": 18656
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash36.jpg",
+        "sha256": "e9f3ca01a30cace8b5d3f28fc900a2e40b35f9436470ff9ba8f21a611d6e0556",
+        "size_bytes": 20538
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash109.jpg",
+        "sha256": "b5647e487ac6115d936bea589eaef8779be252f49ee1acfe2fd9ebd0921eeaba",
+        "size_bytes": 16240
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash81.jpg",
+        "sha256": "3c953d5668650a8064d4ecd4f69f1ee6113768ea7677ddeb3386a829f18f0ba3",
+        "size_bytes": 12717
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash127.jpg",
+        "sha256": "3b3a24ffa5df2f643aed2ddb3a26f1b62cc5678b3cf9774121a05bb4d0f3e502",
+        "size_bytes": 6528
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash62.jpg",
+        "sha256": "a28255e9148954dfd8edc5e05c4c361cb9ae0a137e5bd7e863ff39ec94315899",
+        "size_bytes": 12984
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash117.jpg",
+        "sha256": "6b91f0da34581c5771126e3c8abd52bc21a7b1f937f7b0143cd14c6251e7b3f6",
+        "size_bytes": 12445
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash43.jpg",
+        "sha256": "c3f2d6cae77d5990f174cae0059fc27066de9b96e439be5bf57e1a5d94705a97",
+        "size_bytes": 10401
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash59.jpg",
+        "sha256": "1dcfe18ce806594e916f2009ffabb209ff89d78bf5bbdd1acb258d023eee6215",
+        "size_bytes": 12350
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash2.jpg",
+        "sha256": "00d96cc08c730da1d1bd47cc303191dfe354f6fbc2d026e78634e3a7705ead70",
+        "size_bytes": 10587
+      },
+      {
+        "dataset": "TrashNet",
+        "label": "trash",
+        "archive_member": "dataset-resized/trash/trash114.jpg",
+        "sha256": "63e70ac6bc0587bac2b9f0845630ac50c0e5a96ad60869695f8604ea0f9efec8",
+        "size_bytes": 12302
+      }
+    ]
+  },
+  "manifest_version": 1
+}

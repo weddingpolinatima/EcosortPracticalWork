@@ -1,0 +1,660 @@
+{
+  "created_at": "2026-12-11T12:29:41.538636+03:00",
+  "model_id": "prithivMLmods/Trash-Net",
+  "model_revision": "6ee65c533db3702e5cbf196634bf04ed13ef583e",
+  "sample_seed": 42,
+  "samples_per_class": 10,
+  "note": "Демонстрационные выборки, а не гарантированно независимый тест. Данные не использовались для обучения или настройки весов в этом проекте. Порог проверки выбран до эксперимента и не калибровался.",
+  "datasets": {
+    "TrashNet": {
+      "n_images": 60,
+      "n_correct": 56,
+      "n_errors": 4,
+      "accuracy": 0.9333333333333333,
+      "macro_precision": 0.9463869463869464,
+      "macro_recall": 0.9333333333333335,
+      "macro_f1": 0.9352366423304638,
+      "threshold": 0.6,
+      "threshold_note": "Учебный порог; не калибровался и не гарантирует правильность ответа.",
+      "coverage": 0.9333333333333333,
+      "n_accepted": 56,
+      "n_review": 4,
+      "accepted_accuracy": 0.9285714285714286,
+      "class_counts": {
+        "cardboard": 10,
+        "glass": 10,
+        "metal": 10,
+        "paper": 10,
+        "plastic": 10,
+        "trash": 10
+      },
+      "predicted_class_counts": {
+        "cardboard": 9,
+        "glass": 11,
+        "metal": 9,
+        "paper": 13,
+        "plastic": 9,
+        "trash": 9
+      },
+      "true_labels": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+      ],
+      "predicted_labels": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+      ],
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          9
+        ]
+      ],
+      "confusion_matrix_all": [
+        [
+          9,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          9
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "cardboard",
+          "label_ru": "Картон",
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        {
+          "label": "glass",
+          "label_ru": "Стекло",
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523,
+          "support": 10
+        },
+        {
+          "label": "metal",
+          "label_ru": "Металл",
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        {
+          "label": "paper",
+          "label_ru": "Бумага",
+          "precision": 0.7692307692307693,
+          "recall": 1.0,
+          "f1": 0.8695652173913043,
+          "support": 10
+        },
+        {
+          "label": "plastic",
+          "label_ru": "Пластик",
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        {
+          "label": "trash",
+          "label_ru": "Прочие отходы",
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        }
+      ],
+      "errors": [
+        {
+          "image_path": "data/cache/trashnet/cardboard/cardboard150.jpg",
+          "source_url": "https://raw.githubusercontent.com/garythung/trashnet/6fa2b878c6c1b4304b91109070ce0edf9279bb31/data/dataset-resized.zip",
+          "true_label": "cardboard",
+          "predicted_label": "paper",
+          "score": 0.9538200497627258
+        },
+        {
+          "image_path": "data/cache/trashnet/metal/metal6.jpg",
+          "source_url": "https://raw.githubusercontent.com/garythung/trashnet/6fa2b878c6c1b4304b91109070ce0edf9279bb31/data/dataset-resized.zip",
+          "true_label": "metal",
+          "predicted_label": "glass",
+          "score": 0.8320509791374207
+        },
+        {
+          "image_path": "data/cache/trashnet/plastic/plastic450.jpg",
+          "source_url": "https://raw.githubusercontent.com/garythung/trashnet/6fa2b878c6c1b4304b91109070ce0edf9279bb31/data/dataset-resized.zip",
+          "true_label": "plastic",
+          "predicted_label": "paper",
+          "score": 0.813040554523468
+        },
+        {
+          "image_path": "data/cache/trashnet/trash/trash2.jpg",
+          "source_url": "https://raw.githubusercontent.com/garythung/trashnet/6fa2b878c6c1b4304b91109070ce0edf9279bb31/data/dataset-resized.zip",
+          "true_label": "trash",
+          "predicted_label": "paper",
+          "score": 0.8155006170272827
+        }
+      ]
+    },
+    "RealWaste": {
+      "n_images": 60,
+      "n_correct": 28,
+      "n_errors": 32,
+      "accuracy": 0.4666666666666667,
+      "macro_precision": 0.44787581699346407,
+      "macro_recall": 0.4666666666666666,
+      "macro_f1": 0.4363030260837278,
+      "threshold": 0.6,
+      "threshold_note": "Учебный порог; не калибровался и не гарантирует правильность ответа.",
+      "coverage": 0.8166666666666667,
+      "n_accepted": 49,
+      "n_review": 11,
+      "accepted_accuracy": 0.5102040816326531,
+      "class_counts": {
+        "cardboard": 10,
+        "glass": 10,
+        "metal": 10,
+        "paper": 10,
+        "plastic": 10,
+        "trash": 10
+      },
+      "predicted_class_counts": {
+        "cardboard": 6,
+        "glass": 9,
+        "metal": 17,
+        "paper": 15,
+        "plastic": 9,
+        "trash": 4
+      },
+      "true_labels": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+      ],
+      "predicted_labels": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          7,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          1,
+          2,
+          2,
+          2,
+          1
+        ]
+      ],
+      "confusion_matrix_all": [
+        [
+          3,
+          0,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          7,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          1,
+          2,
+          2,
+          2,
+          1
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "cardboard",
+          "label_ru": "Картон",
+          "precision": 0.5,
+          "recall": 0.3,
+          "f1": 0.375,
+          "support": 10
+        },
+        {
+          "label": "glass",
+          "label_ru": "Стекло",
+          "precision": 0.6666666666666666,
+          "recall": 0.6,
+          "f1": 0.631578947368421,
+          "support": 10
+        },
+        {
+          "label": "metal",
+          "label_ru": "Металл",
+          "precision": 0.47058823529411764,
+          "recall": 0.8,
+          "f1": 0.5925925925925926,
+          "support": 10
+        },
+        {
+          "label": "paper",
+          "label_ru": "Бумага",
+          "precision": 0.4666666666666667,
+          "recall": 0.7,
+          "f1": 0.56,
+          "support": 10
+        },
+        {
+          "label": "plastic",
+          "label_ru": "Пластик",
+          "precision": 0.3333333333333333,
+          "recall": 0.3,
+          "f1": 0.3157894736842105,
+          "support": 10
+        },
+        {
+          "label": "trash",
+          "label_ru": "Прочие отходы",
+          "precision": 0.25,
+          "recall": 0.1,
+          "f1": 0.14285714285714285,
+          "support": 10
+        }
+      ],
+      "errors": [
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_394.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_394.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "paper",
+          "score": 0.9990045428276062
+        },
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_150.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_150.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "metal",
+          "score": 0.9996283054351807
+        },
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_440.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_440.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "metal",
+          "score": 0.8938071727752686
+        },
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_211.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_211.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "plastic",
+          "score": 0.8294673562049866
+        },
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_201.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_201.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "paper",
+          "score": 0.9887858629226685
+        },
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_163.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_163.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "paper",
+          "score": 0.7982022762298584
+        },
+        {
+          "image_path": "data/cache/realwaste/cardboard/Cardboard_439.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Cardboard/Cardboard_439.jpg",
+          "true_label": "cardboard",
+          "predicted_label": "paper",
+          "score": 0.9246209859848022
+        },
+        {
+          "image_path": "data/cache/realwaste/glass/Glass_410.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_410.jpg",
+          "true_label": "glass",
+          "predicted_label": "plastic",
+          "score": 0.5524315237998962
+        },
+        {
+          "image_path": "data/cache/realwaste/glass/Glass_62.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_62.jpg",
+          "true_label": "glass",
+          "predicted_label": "metal",
+          "score": 0.988549530506134
+        },
+        {
+          "image_path": "data/cache/realwaste/glass/Glass_139.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_139.jpg",
+          "true_label": "glass",
+          "predicted_label": "plastic",
+          "score": 0.999388575553894
+        },
+        {
+          "image_path": "data/cache/realwaste/glass/Glass_294.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Glass/Glass_294.jpg",
+          "true_label": "glass",
+          "predicted_label": "plastic",
+          "score": 0.5370336771011353
+        },
+        {
+          "image_path": "data/cache/realwaste/metal/Metal_565.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_565.jpg",
+          "true_label": "metal",
+          "predicted_label": "glass",
+          "score": 0.7425476312637329
+        },
+        {
+          "image_path": "data/cache/realwaste/metal/Metal_616.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Metal/Metal_616.jpg",
+          "true_label": "metal",
+          "predicted_label": "cardboard",
+          "score": 0.6060298085212708
+        },
+        {
+          "image_path": "data/cache/realwaste/paper/Paper_292.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_292.jpg",
+          "true_label": "paper",
+          "predicted_label": "metal",
+          "score": 0.9970176219940186
+        },
+        {
+          "image_path": "data/cache/realwaste/paper/Paper_227.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_227.jpg",
+          "true_label": "paper",
+          "predicted_label": "trash",
+          "score": 0.5589355230331421
+        },
+        {
+          "image_path": "data/cache/realwaste/paper/Paper_449.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Paper/Paper_449.jpg",
+          "true_label": "paper",
+          "predicted_label": "trash",
+          "score": 0.5807356238365173
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_246.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_246.jpg",
+          "true_label": "plastic",
+          "predicted_label": "metal",
+          "score": 0.963808536529541
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_742.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_742.jpg",
+          "true_label": "plastic",
+          "predicted_label": "glass",
+          "score": 0.9830085635185242
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_489.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_489.jpg",
+          "true_label": "plastic",
+          "predicted_label": "paper",
+          "score": 0.65933758020401
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_412.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_412.jpg",
+          "true_label": "plastic",
+          "predicted_label": "metal",
+          "score": 0.4565165340900421
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_355.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_355.jpg",
+          "true_label": "plastic",
+          "predicted_label": "paper",
+          "score": 0.9087997674942017
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_242.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_242.jpg",
+          "true_label": "plastic",
+          "predicted_label": "metal",
+          "score": 0.9954915642738342
+        },
+        {
+          "image_path": "data/cache/realwaste/plastic/Plastic_193.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Plastic/Plastic_193.jpg",
+          "true_label": "plastic",
+          "predicted_label": "trash",
+          "score": 0.5882798433303833
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_141.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_141.jpg",
+          "true_label": "trash",
+          "predicted_label": "plastic",
+          "score": 0.37890225648880005
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_274.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_274.jpg",
+          "true_label": "trash",
+          "predicted_label": "glass",
+          "score": 0.7190481424331665
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_264.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_264.jpg",
+          "true_label": "trash",
+          "predicted_label": "cardboard",
+          "score": 0.7793012261390686
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_49.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_49.jpg",
+          "true_label": "trash",
+          "predicted_label": "metal",
+          "score": 0.9477077722549438
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_258.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_258.jpg",
+          "true_label": "trash",
+          "predicted_label": "cardboard",
+          "score": 0.8171601295471191
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_378.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_378.jpg",
+          "true_label": "trash",
+          "predicted_label": "paper",
+          "score": 0.9954063892364502
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_220.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_220.jpg",
+          "true_label": "trash",
+          "predicted_label": "metal",
+          "score": 0.5427741408348083
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_471.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_471.jpg",
+          "true_label": "trash",
+          "predicted_label": "paper",
+          "score": 0.6143481135368347
+        },
+        {
+          "image_path": "data/cache/realwaste/trash/Miscellaneous Trash_119.jpg",
+          "source_url": "https://raw.githubusercontent.com/sam-single/realwaste/156e8e9154eeb163df30fcfd767f55b19633bb06/RealWaste/Miscellaneous%20Trash/Miscellaneous%20Trash_119.jpg",
+          "true_label": "trash",
+          "predicted_label": "plastic",
+          "score": 0.6118416786193848
+        }
+      ]
+    }
+  }
+}
