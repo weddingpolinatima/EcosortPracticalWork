@@ -1,0 +1,11 @@
+# Python 3.11/3.12. CPU is sufficient; a GPU is not required.
+# On Linux this additional official index provides CPU builds of PyTorch.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6,<3
+transformers==4.50.3
+safetensors>=0.5.3,<0.6
+numpy>=1.26,<3
+Pillow>=10.3,<14
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
